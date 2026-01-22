@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espacio de Repaso - FICDE</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ficde-azul-dark: #134252;
+            --ficde-azul-light: #2c5c6e;
+            --ficde-naranja: #e68161;
+            --ficde-naranja-hover: #ff9f85;
+            --tarjeta-bg: #f0f4f5;
+            --input-bg: #e2e8eb;
+            --texto-principal: #0f2d38;
+            --texto-secundario: #4a636e;
+            --verde-exito: #2e7d32;
+            --verde-bg: #c8e6c9;
+            --rojo-error: #c62828;
+            --naranja-bg: #ffe0b2;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, var(--ficde-azul-dark) 0%, #0a252e 100%);
+            min-height: 100vh;
+            color: var(--texto-principal);
+            padding: 20px;
+            background-attachment: fixed;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        header {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px 30px;
+            border-radius: 16px;
+            margin-bottom: 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .logo-img { height: 50px; width: auto; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+        .module-tag {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .welcome-card {
+            background: var(--tarjeta-bg);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border-bottom: 6px solid var(--ficde-naranja);
+            margin-bottom: 30px;
+        }
+
+        .welcome-title {
+            color: var(--ficde-azul-dark);
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .fede-avatar-large {
+            width: 140px; height: 140px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            padding: 5px;
+            box-shadow: 0 10px 25px rgba(230, 129, 97, 0.5);
+            cursor: pointer;
+            transition: transform 0.3s;
+            overflow: hidden;
+        }
+
+        .fede-avatar-large:hover { transform: scale(1.1); }
+
+        .fede-avatar-large img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid white;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .block-card {
+            background: var(--tarjeta-bg);
+            padding: 30px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .block-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--ficde-naranja);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .block-icon {
+            font-size: 3rem; margin-bottom: 15px;
+            background: rgba(19, 66, 82, 0.1);
+            width: 70px; height: 70px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: var(--ficde-azul-dark);
+        }
+
+        .block-title { color: var(--ficde-azul-dark); font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+
+        .block-desc { color: var(--texto-secundario); font-size: 0.9rem; line-height: 1.5; }
+
+        .activity-screen {
+            display: none;
+            grid-template-columns: 280px 1fr;
+            gap: 25px;
+            align-items: start;
+        }
+
+        .activity-screen.active { display: grid; }
+
+        .tutor-sidebar {
+            background: var(--ficde-azul-light);
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            color: white;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            position: sticky; top: 20px;
+        }
+
+        .tutor-bubble {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 0.95rem;
+            color: var(--ficde-azul-dark);
+            margin-top: 20px;
+            position: relative;
+            text-align: left;
+        }
+
+        .tutor-bubble::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            border-width: 0 10px 10px;
+            border-style: solid;
+            border-color: transparent transparent rgba(255,255,255,0.95);
+            transform: translateX(-50%);
+        }
+
+        .activity-content {
+            background: var(--tarjeta-bg);
+            padding: 40px;
+            border-radius: 16px;
+            min-height: 500px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .act-badge {
+            background: var(--ficde-naranja);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .act-title { font-size: 1.8rem; color: var(--ficde-azul-dark); margin: 15px 0; font-weight: 800; }
+
+        .act-instruction { font-size: 1.1rem; color: var(--texto-secundario); margin-bottom: 30px; }
+
+        .student-input {
+            width: 100%;
+            height: 150px;
+            padding: 20px;
+            background: var(--input-bg);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            color: var(--ficde-azul-dark);
+            transition: all 0.3s;
+        }
+
+        .student-input:focus { background: white; border-color: var(--ficde-naranja); outline: none; }
+
+        .fill-input {
+            border: none;
+            border-bottom: 2px solid var(--ficde-naranja);
+            background: transparent;
+            font-weight: 700;
+            color: var(--ficde-azul-dark);
+            text-align: center;
+            width: 150px;
+            font-size: 1.1rem;
+        }
+
+        .btn-action {
+            width: 100%;
+            padding: 18px;
+            margin-top: 30px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            background: linear-gradient(90deg, var(--ficde-naranja), #ff9f85);
+            color: white;
+            box-shadow: 0 6px 20px rgba(230, 129, 97, 0.4);
+            transition: transform 0.2s;
+        }
+
+        .btn-action:hover { transform: translateY(-3px); }
+
+        .btn-back {
+            background: transparent;
+            color: var(--texto-secundario);
+            box-shadow: none;
+            border: 2px solid #ccc;
+            margin-top: 15px;
+        }
+
+        .btn-back:hover { background: #e0e0e0; color: var(--ficde-azul-dark); }
+
+        .traffic-row, .checklist-item {
+            background: white;
+            margin-bottom: 12px;
+            padding: 15px 20px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .traffic-row:hover, .checklist-item:hover { border-color: var(--ficde-naranja); transform: translateX(5px); }
+
+        .traffic-btn {
+            width: 35px; height: 35px;
+            border-radius: 50%; border: 2px solid #ddd;
+            cursor: pointer;
+            opacity: 0.3;
+        }
+
+        .traffic-btn.active { opacity: 1; transform: scale(1.2); border-color: var(--ficde-azul-dark); }
+
+        .bg-green { background: #4CAF50; }
+
+        .bg-yellow { background: #FFC107; }
+
+        .bg-red { background: #f44336; }
+
+        .check-box {
+            width: 24px; height: 24px;
+            border: 2px solid #ccc;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+        }
+
+        .checklist-item.selected { border-color: var(--ficde-naranja); background: #fff5f0; }
+
+        .checklist-item.selected .check-box { background: var(--ficde-naranja); border-color: var(--ficde-naranja); color: white; }
+
+        .feedback-area {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 12px;
+            display: none;
+            animation: slideUp 0.4s;
+        }
+
+        .feedback-success { background: var(--verde-bg); color: #1b5e20; border-left: 6px solid var(--verde-exito); }
+
+        .feedback-retry { background: var(--naranja-bg); color: #bf360c; border-left: 6px solid #ef6c00; }
+
+        .feedback-fail { background: #cfd8dc; color: #37474f; border-left: 6px solid #455a64; }
+
+        #musicToggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--ficde-naranja);
+            color: white;
+            border: none;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .activity-screen { grid-template-columns: 1fr; }
+            .tutor-sidebar { display: flex; align-items: center; gap: 20px; }
+            .fede-avatar-large { width: 80px; height: 80px; }
+            .tutor-bubble::after { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- AUDIOS MP3 - Todos en la misma carpeta -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="chill-study-desk-focus-concentration-lofi-451180.mp3" type="audio/mpeg">
+    </audio>
+
+    <audio id="saludoInicial" preload="auto" src="saludoinicial.mp3"></audio>
+    <audio id="mensaje1Ejercicios" preload="auto" src="mensaje1ejercicios.mp3"></audio>
+    <audio id="mensaje2Ejercicios" preload="auto" src="mensaje2ejercicios.mp3"></audio>
+    <audio id="mensaje3Ejercicios" preload="auto" src="mensaje3ejercicios.mp3"></audio>
+    <audio id="mensaje4Ejercicios" preload="auto" src="mensaje4ejercicios.mp3"></audio>
+    <audio id="respuestaCorrecta" preload="auto" src="respuestacorrecta.mp3"></audio>
+    <audio id="primerError" preload="auto" src="primererror.mp3"></audio>
+    <audio id="segundoError" preload="auto" src="segundoerror.mp3"></audio>
+    <audio id="loLograste" preload="auto" src="lolograste.mp3"></audio>
+
+    <audio id="hoverSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.m4a"></audio>
+    <audio id="clickSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.m4a"></audio>
+    <audio id="successSound" preload="auto" src="https://assets.mixkit.co/active_storage/sfx/1435/1435-preview.m4a"></audio>
+
+    <button id="musicToggle" onclick="toggleMusic()">🔇</button>
+
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="logo.png" alt="FICDE" class="logo-img" onerror="this.style.display='none'; document.getElementById('altLogo').style.display='block'">
+                <h2 id="altLogo" style="display:none; color:white; font-weight:800;">FICDE</h2>
+            </div>
+            <div class="module-tag">Módulo Derecho procesal</div>
+        </header>
+
+        <div id="selectionScreen">
+            <div class="welcome-card">
+                <div class="fede-avatar-large" onclick="playAudio('saludoInicial')">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <h1 class="welcome-title">Espacio de Repaso Interactivo</h1>
+                <p style="color: var(--texto-secundario); font-size: 1.1rem;">Donde el conocimiento se convierte en acción</p>
+            </div>
+
+            <div class="blocks-grid">
+                <div class="block-card" onclick="startModule('sintesis')">
+                    <div class="block-icon">🧠</div>
+                    <div class="block-title">Síntesis</div>
+                    <div class="block-desc">Concepto de Derecho Procesal, jurisdicción y competencia, elementos del proceso, acción, sujetos, fuentes, principios básicos y finalidad de la prueba.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('analisis')">
+                    <div class="block-icon">🔍</div>
+                    <div class="block-title">Análisis Crítico</div>
+                    <div class="block-desc">Relación acción–proceso, jurisdicción vs. competencia, principios procesales, nulidades, prueba, resoluciones, recursos y debido proceso.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('escenarios')">
+                    <div class="block-icon">🎬</div>
+                    <div class="block-title">Escenarios</div>
+                    <div class="block-desc">Casos sobre competencia, notificación y nulidad, problemas probatorios, apelación, etapas, cautelares y respeto al debido proceso.</div>
+                </div>
+
+                <div class="block-card" onclick="startModule('practica')">
+                    <div class="block-icon">⚡</div>
+                    <div class="block-title">Práctica</div>
+                    <div class="block-desc">Ejercicios para identificar instituciones, redactar demandas y escritos, ordenar etapas, aplicar plazos, clasificar actos y trabajar casos completos.</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="activityScreen" class="activity-screen">
+            <div class="tutor-sidebar">
+                <div class="fede-avatar-large" style="width: 100px; height: 100px; border-color: var(--ficde-naranja);" onclick="replayTutorMessage()">
+                    <img src="personaje.gif" alt="Fede">
+                </div>
+                <div style="flex:1;">
+                    <h3 style="color:var(--ficde-naranja); margin-bottom:5px;">Tutor Fede</h3>
+                    <div class="tutor-bubble" id="tutorMessage"></div>
+                </div>
+            </div>
+
+            <div class="activity-content" id="activityContainer"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GESTIÓN DE AUDIO MP3 =====
+        const audioFiles = {
+            saludoInicial: document.getElementById('saludoInicial'),
+            mensaje1: document.getElementById('mensaje1Ejercicios'),
+            mensaje2: document.getElementById('mensaje2Ejercicios'),
+            mensaje3: document.getElementById('mensaje3Ejercicios'),
+            mensaje4: document.getElementById('mensaje4Ejercicios'),
+            correcto: document.getElementById('respuestaCorrecta'),
+            error1: document.getElementById('primerError'),
+            error2: document.getElementById('segundoError'),
+            lolograste: document.getElementById('loLograste')
+        };
+
+        function playAudio(audioKey) {
+            if (audioFiles[audioKey]) {
+                audioFiles[audioKey].currentTime = 0;
+                audioFiles[audioKey].play().catch(err => console.log('Error al reproducir audio:', err));
+            }
+        }
+
+        const bgMusic = document.getElementById('bgMusic');
+        const clickSoundEl = document.getElementById('clickSound');
+        const successSoundEl = document.getElementById('successSound');
+        const hoverSoundEl = document.getElementById('hoverSound');
+
+        let musicOn = false;
+        let audioUnlocked = false;
+
+        function unlockAudio() {
+            if (audioUnlocked) return;
+            [clickSoundEl, successSoundEl, hoverSoundEl].forEach(a => {
+                a.volume = 0;
+                const p = a.play();
+                if (p) p.then(() => { a.pause(); a.currentTime = 0; a.volume = 1; }).catch(()=>{});
+            });
+            audioUnlocked = true;
+        }
+
+        document.addEventListener('pointerdown', unlockAudio, { once: true });
+        document.addEventListener('keydown', unlockAudio, { once: true });
+
+        function toggleMusic() {
+            unlockAudio();
+            if (!musicOn) {
+                bgMusic.volume = 0.1;
+                bgMusic.play().catch(() => {});
+                document.getElementById('musicToggle').innerText = '🎵';
+            } else {
+                bgMusic.pause();
+                document.getElementById('musicToggle').innerText = '🔇';
+            }
+            musicOn = !musicOn;
+        }
+
+        function playSound(type) {
+            if (!audioUnlocked) return;
+            try {
+                if (type === 'click') { clickSoundEl.currentTime=0; clickSoundEl.volume=0.8; clickSoundEl.play().catch(()=>{}); }
+                if (type === 'success') { successSoundEl.currentTime=0; successSoundEl.volume=0.8; successSoundEl.play().catch(()=>{}); }
+                if (type === 'hover') { hoverSoundEl.currentTime=0; hoverSoundEl.volume=0.2; hoverSoundEl.play().catch(()=>{}); }
+            } catch (e) {}
+        }
+
+        function wireUiSounds() {
+            document.querySelectorAll('.block-card, .btn-action, .checklist-item, .traffic-row, .fede-avatar-large').forEach(el => {
+                if (el.dataset.sound === '1') return;
+                el.dataset.sound = '1';
+                el.addEventListener('mouseenter', () => playSound('hover'));
+                el.addEventListener('click', () => playSound('click'));
+            });
+        }
+
+        window.addEventListener('load', wireUiSounds);
+
+        // ===== NORMALIZACIÓN DE TEXTO =====
+        function normalizar(txt) {
+            return txt
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase();
+        }
+
+        // ===== ACTIVIDADES: MÓDULO – DERECHO PROCESAL ===
+const modules = {
+
+  // ===================== SÍNTESIS =====================
+  sintesis: [
+    {
+      type: 'text',
+      badge: 'Concepto',
+      title: 'Concepto de Derecho Procesal',
+      instruction: 'Con tus palabras: ¿qué es el Derecho Procesal y qué relación tiene con el Derecho de fondo?',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('derecho procesal')) c++;
+        if (v.includes('proceso') || v.includes('procedimiento') || v.includes('actividad jurisdiccional')) c++;
+        if (v.includes('derecho sustantivo') || v.includes('derecho de fondo') || v.includes('aplicacion de la ley') || v.includes('aplicación de la ley')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en el Derecho Procesal como el que organiza el proceso para aplicar el Derecho de fondo.',
+      explanation: 'El Derecho Procesal es el conjunto de normas que regulan la actividad jurisdiccional del Estado y el funcionamiento del proceso para hacer efectivos los derechos reconocidos por el derecho de fondo.'
+    },
+    {
+      type: 'text',
+      badge: 'Jurisdicción',
+      title: 'Jurisdicción',
+      instruction: 'Definí qué es la jurisdicción en el ámbito del Derecho Procesal.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('jurisdiccion') || v.includes('jurisdicción')) &&
+          (v.includes('funcion del estado') || v.includes('función del estado') || v.includes('poder judicial') || v.includes('jueces')) &&
+          (v.includes('resolver conflictos') || v.includes('dirimir controversias') || v.includes('aplicar la ley') || v.includes('tutela de derechos'))
+        );
+      },
+      tutor: 'Pensá en la función de los jueces de decir el Derecho en casos concretos.',
+      explanation: 'La jurisdicción es la función del Estado, ejercida por el Poder Judicial, consistente en aplicar la ley al caso concreto para resolver conflictos y otorgar tutela a los derechos.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Elementos',
+      title: 'Elementos del proceso',
+      instruction: 'Seleccioná los elementos esenciales del proceso judicial.',
+      items: [
+        { text: 'Juez o tribunal competente', correct: true },
+        { text: 'Partes (actor y demandado)', correct: true },
+        { text: 'Objeto o pretensión procesal', correct: true },
+        { text: 'Prueba', correct: true },
+        { text: 'Contrato privado sin control judicial', correct: false }
+      ],
+      tutor: 'Pensá en quién decide, quién pide, quién resiste, sobre qué se discute y cómo se acredita.',
+      explanation: 'El proceso se estructura sobre la presencia de un órgano jurisdiccional, partes, pretensión u objeto litigioso y actividad probatoria.'
+    },
+    {
+      type: 'text',
+      badge: 'Acción',
+      title: 'Concepto de acción',
+      instruction: 'Explicá qué se entiende por acción en el Derecho Procesal.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('accion') || v.includes('acción')) &&
+          (v.includes('derecho de acudir a la justicia') || v.includes('derecho de accionar') || v.includes('reclamar') || v.includes('tutela')) &&
+          (v.includes('independiente del derecho') || v.includes('autonoma') || v.includes('autónoma') || v.includes('no se confunde con el derecho material'))
+        );
+      },
+      tutor: 'Pensá en el derecho a pedir al juez una decisión, más allá de si el derecho sustantivo existe.',
+      explanation: 'La acción es el derecho de acudir a los órganos jurisdiccionales para obtener una decisión sobre una pretensión, sin confundirse con el derecho sustantivo invocado.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Sujetos',
+      title: 'Sujetos del proceso',
+      instruction: 'Completá las frases sobre quienes intervienen en el proceso.',
+      blanks: ['juez', 'actor', 'demandado'],
+      tutor: 'Pensá en quién decide y en quién reclama y resiste la pretensión.',
+      explanation: 'En el proceso intervienen el juez como órgano jurisdiccional y las partes principales: actor, que formula la pretensión, y demandado, que la resiste.'
+    },
+    {
+      type: 'text',
+      badge: 'Competencia',
+      title: 'Competencia del juez',
+      instruction: 'Explicá brevemente qué es la competencia y sobre qué aspectos se determina.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('competencia')) c++;
+        if (v.includes('medida de la jurisdiccion') || v.includes('medida de la jurisdicción') || v.includes('limites') || v.includes('límites')) c++;
+        if (v.includes('materia') || v.includes('cuantia') || v.includes('cuantía') || v.includes('territorio') || v.includes('grado')) c++;
+        return c >= 2;
+      },
+      tutor: 'Pensá en los límites objetivos, territoriales y funcionales de la jurisdicción.',
+      explanation: 'La competencia es la medida de la jurisdicción atribuida a cada órgano judicial, determinada por criterios como materia, cuantía, territorio y grado o función.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Fuentes',
+      title: 'Fuentes del Derecho Procesal',
+      instruction: 'Seleccioná las fuentes de las normas procesales.',
+      items: [
+        { text: 'Constitución Nacional', correct: true },
+        { text: 'Leyes procesales (códigos y leyes especiales)', correct: true },
+        { text: 'Reglamentos internos de tribunales', correct: true },
+        { text: 'Costumbre contra legem procesal', correct: false },
+        { text: 'Jurisprudencia y doctrina', correct: true }
+      ],
+      tutor: 'Recordá el rol de la Constitución, las leyes, reglamentos y decisiones de los tribunales.',
+      explanation: 'El Derecho Procesal se nutre de la Constitución, las leyes procesales, reglamentos internos, así como de la jurisprudencia y la doctrina.'
+    },
+    {
+      type: 'text',
+      badge: 'Proceso',
+      title: 'Concepto de proceso',
+      instruction: 'Definí el proceso judicial y su finalidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('proceso')) &&
+          (v.includes('conjunto de actos') || v.includes('serie de actos') || v.includes('actividad ordenada')) &&
+          (v.includes('resolver un conflicto') || v.includes('decidir una pretension') || v.includes('tutela jurisdiccional') || v.includes('aplicar la ley'))
+        );
+      },
+      tutor: 'Pensá en una secuencia de actos regulados que lleva a una decisión.',
+      explanation: 'El proceso es una serie de actos jurídicos coordinados y regulados por la ley, destinados a que el órgano jurisdiccional resuelva una pretensión y otorgue tutela efectiva a los derechos.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Principios',
+      title: 'Principios procesales básicos',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre principios procesales.',
+      items: [
+        { text: 'El debido proceso garantiza defensa en juicio y decisión fundada', color: 'green' },
+        { text: 'El juez puede decidir sin oír a las partes ni permitirles probar', color: 'red' },
+        { text: 'La publicidad del proceso permite control social, con excepciones', color: 'green' }
+      ],
+      tutor: 'Pensá en debido proceso, defensa, contradicción, publicidad y motivación.',
+      explanation: 'Los principios del debido proceso exigen defensa en juicio, derecho a probar, contradicción y decisiones motivadas, con procesos en general públicos salvo casos previstos por la ley.'
+    },
+    {
+      type: 'text',
+      badge: 'Prueba',
+      title: 'Finalidad de la prueba',
+      instruction: 'Explicá cuál es la finalidad de la actividad probatoria en el proceso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('prueba')) &&
+          (v.includes('acreditar') || v.includes('demostrar') || v.includes('verificar hechos')) &&
+          (v.includes('conviccion del juez') || v.includes('convicción del juez') || v.includes('verdad') || v.includes('certeza'))
+        );
+      },
+      tutor: 'Pensá en la prueba como medio para formar la convicción del juez sobre los hechos.',
+      explanation: 'La prueba tiene por finalidad acreditar los hechos relevantes de la causa, para formar la convicción del juez y permitirle dictar una decisión justa.'
+    }
+  ],
+
+  // ===================== ANÁLISIS =====================
+  analisis: [
+    {
+      type: 'text',
+      badge: 'Jurisdicción/competencia',
+      title: 'Relación entre jurisdicción y competencia',
+      instruction: 'Analizá la diferencia entre jurisdicción y competencia y por qué es importante respetar esta última.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('jurisdiccion') || v.includes('jurisdicción')) &&
+          (v.includes('competencia')) &&
+          (v.includes('funcion general') || v.includes('función general') || v.includes('medida') || v.includes('limites') || v.includes('límites') || v.includes('nulidad') || v.includes('validez de los actos'))
+        );
+      },
+      tutor: 'Pensá en la jurisdicción como poder general de juzgar y en la competencia como su distribución.',
+      explanation: 'La jurisdicción es la potestad general de juzgar, mientras que la competencia delimita qué juez puede conocer un caso concreto; su inobservancia puede acarrear nulidades y afecta la validez del proceso.'
+    },
+    {
+      type: 'text',
+      badge: 'Acción-proceso',
+      title: 'Acción y proceso',
+      instruction: 'Explicá la relación y diferencias entre acción y proceso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('accion') || v.includes('acción')) &&
+          (v.includes('proceso')) &&
+          (v.includes('derecho a obtener una sentencia') || v.includes('derecho a la tutela') || v.includes('medio para') || v.includes('instrumento')) &&
+          (v.includes('no se confunde') || v.includes('distinto') || v.includes('autonomo') || v.includes('autónomo'))
+        );
+      },
+      tutor: 'Pensá en la acción como derecho a pedir y en el proceso como el conjunto de actos para decidir.',
+      explanation: 'La acción es el derecho a obtener una sentencia del órgano jurisdiccional, mientras que el proceso es el medio ordenado a través del cual se ejerce ese derecho y se tramita la pretensión.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Principios',
+      title: 'Principios del proceso',
+      instruction: 'Seleccioná los principios que informan el proceso civil.',
+      items: [
+        { text: 'Dispositivo o de iniciativa de parte', correct: true },
+        { text: 'Contradicción (o bilateralidad de la audiencia)', correct: true },
+        { text: 'Inmediación del juez con las partes y la prueba', correct: true },
+        { text: 'Secreto absoluto del proceso sin excepciones', correct: false },
+        { text: 'Economía y celeridad procesal', correct: true }
+      ],
+      tutor: 'Identificá los principios que ordenan el proceso y protegen a las partes.',
+      explanation: 'El proceso se rige por principios como dispositivo, contradicción, inmediación, publicidad relativa y economía procesal, que orientan la actuación de juez y partes.'
+    },
+    {
+      type: 'text',
+      badge: 'Parte',
+      title: 'Concepto de parte',
+      instruction: 'Analizá qué es una parte en el proceso y qué la diferencia de otros intervinientes.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('parte')) &&
+          (v.includes('actor') || v.includes('demandado') || v.includes('pretension') || v.includes('pretensión') || v.includes('resistencia')) &&
+          (v.includes('titular de la pretension') || v.includes('titular de la relacion litigiosa') || v.includes('derechos en juego') || v.includes('interes directo'))
+        );
+      },
+      tutor: 'Distinguí a quienes son titulares de la relación litigiosa de terceros que solo colaboran.',
+      explanation: 'Parte es quien actúa en el proceso como titular de la pretensión o de la resistencia frente a ella, a diferencia de otros intervinientes que solo colaboran o auxilian a la justicia.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Acción y pretensión',
+      title: 'Acción y pretensión',
+      instruction: 'Completá las frases sobre acción y pretensión.',
+      blanks: ['derecho', 'reclamo', 'sentencia'],
+      tutor: 'Pensá en el derecho de accionar, el reclamo concreto y la decisión final.',
+      explanation: 'La acción es el derecho a obtener una sentencia, la pretensión es el reclamo concreto que se formula y la sentencia es la respuesta jurisdiccional a ese reclamo.'
+    },
+    {
+      type: 'text',
+      badge: 'Nulidades',
+      title: 'Nulidades procesales',
+      instruction: 'Explicá en qué consisten las nulidades procesales y cuál es su finalidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('nulidad') || v.includes('nulidades procesales')) &&
+          (v.includes('vicio') || v.includes('defecto') || v.includes('infraccion a la ley') || v.includes('infracción a la ley')) &&
+          (v.includes('proteccion de garantias') || v.includes('proteger derechos') || v.includes('debido proceso') || v.includes('defensa en juicio'))
+        );
+      },
+      tutor: 'Pensá en una sanción frente a violaciones de formas esenciales que afectan garantías.',
+      explanation: 'Las nulidades procesales son sanciones frente a actos realizados con vicios graves que afectan garantías fundamentales, y buscan restablecer la vigencia del debido proceso y la defensa en juicio.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Prueba',
+      title: 'Reglas básicas sobre prueba',
+      instruction: 'Seleccioná reglas generales sobre la actividad probatoria.',
+      items: [
+        { text: 'Cada parte debe probar los hechos que invoca', correct: true },
+        { text: 'Los hechos notorios no necesitan prueba', correct: true },
+        { text: 'El juez puede fundar su decisión en hechos no alegados ni probados', correct: false },
+        { text: 'La prueba debe referirse a hechos controvertidos y relevantes', correct: true },
+        { text: 'Todo medio de prueba es admisible aunque sea ilícito', correct: false }
+      ],
+      tutor: 'Recordá la carga de la prueba, la relevancia y la licitud de los medios.',
+      explanation: 'Rigen principios como la carga de la prueba, la innecesariedad de probar hechos notorios y la exigencia de que la prueba sea lícita, pertinente y útil.'
+    },
+    {
+      type: 'text',
+      badge: 'Resoluciones',
+      title: 'Tipos de resoluciones judiciales',
+      instruction: 'Analizá las principales clases de resoluciones judiciales en el proceso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('sentencia') || v.includes('sentencias')) &&
+          (v.includes('autos') || v.includes('providencias') || v.includes('decretos')) &&
+          (v.includes('resuelven el fondo') || v.includes('fondo del asunto') || v.includes('tramitan') || v.includes('impulsan el proceso'))
+        );
+      },
+      tutor: 'Diferenciá las que deciden el fondo de las que ordenan o impulsan el trámite.',
+      explanation: 'Las resoluciones judiciales comprenden sentencias que deciden el fondo del litigio y autos o providencias que ordenan, impulsan o resuelven cuestiones incidentales.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Recursos',
+      title: 'Recursos procesales',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre recursos.',
+      items: [
+        { text: 'Los recursos permiten revisar decisiones judiciales dentro del mismo proceso', color: 'green' },
+        { text: 'Los recursos buscan corregir errores de hecho o de derecho', color: 'green' },
+        { text: 'Nunca existe límite de plazos para interponer recursos', color: 'red' }
+      ],
+      tutor: 'Pensá en los recursos como instrumentos de control de las decisiones del juez.',
+      explanation: 'Los recursos son medios procesales que permiten revisar resoluciones judiciales para corregir errores, dentro de los plazos y formas establecidos por la ley.'
+    },
+    {
+      type: 'text',
+      badge: 'Garantías',
+      title: 'Debido proceso y tutela judicial',
+      instruction: 'Analizá la relación entre debido proceso, defensa en juicio y tutela judicial efectiva.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('debido proceso') || v.includes('proceso debido')) &&
+          (v.includes('defensa en juicio') || v.includes('derecho de defensa')) &&
+          (v.includes('tutela judicial efectiva') || v.includes('acceso a la justicia') || v.includes('proteccion de derechos') || v.includes('protección de derechos'))
+        );
+      },
+      tutor: 'Conectá estos conceptos como garantías instrumentales para la vigencia de los derechos.',
+      explanation: 'El debido proceso y la defensa en juicio son garantías que hacen posible la tutela judicial efectiva, asegurando acceso real a la justicia y protección de los derechos sustantivos.'
+    }
+  ],
+
+  // ===================== ESCENARIOS =====================
+  escenarios: [
+    {
+      type: 'text',
+      badge: 'Competencia',
+      title: 'Conflicto de competencia',
+      instruction: 'Describí un caso en el que dos jueces se declaran incompetentes o competentes y explicá cómo se resuelve.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('conflicto de competencia') || v.includes('cuestion de competencia') || v.includes('cuestión de competencia')) &&
+          (v.includes('inhibicion') || v.includes('inhibición') || v.includes('declinar') || v.includes('asumir competencia')) &&
+          (v.includes('tribunal superior') || v.includes('juez superior') || v.includes('resuelve el conflicto'))
+        );
+      },
+      tutor: 'Pensá en conflictos positivos o negativos de competencia y en la intervención del tribunal superior.',
+      explanation: 'Los conflictos de competencia se presentan cuando dos jueces se disputan o rehúsan el conocimiento del caso y son resueltos por el tribunal superior conforme a la ley procesal.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Partes',
+      title: 'Casos de partes y terceros',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre participación de partes y terceros.',
+      items: [
+        { text: 'El actor es quien inicia el proceso formulando una pretensión', color: 'green' },
+        { text: 'El demandado es quien resiste o contesta esa pretensión', color: 'green' },
+        { text: 'Los testigos son partes en el proceso', color: 'red' }
+      ],
+      tutor: 'Diferenciá a los titulares del litigio de los sujetos que solo colaboran.',
+      explanation: 'Actor y demandado son partes, mientras que testigos y otros terceros solo colaboran en el esclarecimiento de los hechos.'
+    },
+    {
+      type: 'text',
+      badge: 'Nulidad',
+      title: 'Nulidad por falta de defensa',
+      instruction: 'Planteá una situación en la que se dicte una resolución sin haber notificado debidamente al demandado y explicá sus efectos.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('falta de notificacion') || v.includes('sin notificacion') || v.includes('sin notificación') || v.includes('indefension') || v.includes('indefensión')) &&
+          (v.includes('nulidad') || v.includes('anular') || v.includes('dejar sin efecto')) &&
+          (v.includes('defensa en juicio') || v.includes('garantias') || v.includes('garantías'))
+        );
+      },
+      tutor: 'Pensá en resoluciones dictadas sin dar oportunidad de defensa a una parte.',
+      explanation: 'La ausencia de notificación válida que impide ejercer la defensa puede dar lugar a la nulidad de los actos afectando la garantía de defensa en juicio.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Prueba en casos',
+      title: 'Situaciones probatorias',
+      instruction: 'Seleccioná los ejemplos que muestran problemas probatorios relevantes.',
+      items: [
+        { text: 'Un hecho se afirma pero no se ofrece ninguna prueba sobre él', correct: true },
+        { text: 'Se ofrece un testigo que presenció directamente el hecho', correct: true },
+        { text: 'Se pretende probar con un documento evidentemente falso', correct: true },
+        { text: 'Se discute un hecho notorio de público conocimiento', correct: false },
+        { text: 'La parte presenta pruebas fuera de los plazos procesales', correct: true }
+      ],
+      tutor: 'Observá la carga de la prueba, la licitud y la oportunidad de los medios probatorios.',
+      explanation: 'Los problemas probatorios pueden referirse a ausencia de prueba, pruebas ilícitas, extemporáneas o innecesarias por tratarse de hechos notorios.'
+    },
+    {
+      type: 'text',
+      badge: 'Recursos',
+      title: 'Caso de apelación',
+      instruction: 'Describí un caso en el que una de las partes interpone recurso de apelación contra una sentencia y explicá su finalidad.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('apelacion') || v.includes('apelación')) &&
+          (v.includes('sentencia') || v.includes('resolucion') || v.includes('resolución')) &&
+          (v.includes('revisar') || v.includes('corregir') || v.includes('tribunal superior') || v.includes('segunda instancia'))
+        );
+      },
+      tutor: 'Pensá en la revisión por un tribunal de alzada de los errores del juez de primera instancia.',
+      explanation: 'El recurso de apelación permite que un tribunal superior revise la sentencia para corregir errores de hecho o de derecho y garantizar una mejor justicia.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Etapas',
+      title: 'Etapas del proceso',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre etapas procesales.',
+      items: [
+        { text: 'La etapa introductoria comprende la demanda y su contestación', color: 'green' },
+        { text: 'La etapa probatoria es donde se produce y controla la prueba', color: 'green' },
+        { text: 'La etapa decisoria concluye con la sentencia', color: 'green' }
+      ],
+      tutor: 'Ordená mentalmente el proceso: planteo, prueba y decisión.',
+      explanation: 'El proceso suele estructurarse en etapas: introductoria, probatoria y decisoria, cada una con finalidades específicas.'
+    },
+    {
+      type: 'text',
+      badge: 'Medidas cautelares',
+      title: 'Caso de medida cautelar',
+      instruction: 'Describí un ejemplo de medida cautelar y explicá su finalidad dentro del proceso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('medida cautelar') || v.includes('embargo') || v.includes('inhibicion') || v.includes('inhibición') || v.includes('anotacion de litis') || v.includes('anotación de litis')) &&
+          (v.includes('asegurar') || v.includes('garantizar') || v.includes('conservar') || v.includes('evitar perjuicios')) &&
+          (v.includes('antes de la sentencia') || v.includes('durante el proceso') || v.includes('mientras tramita'))
+        );
+      },
+      tutor: 'Pensá en medidas urgentes para asegurar el resultado práctico de la sentencia.',
+      explanation: 'Las medidas cautelares son decisiones provisionales destinadas a asegurar la eficacia de la sentencia, evitando que se torne ilusoria por el paso del tiempo o maniobras de las partes.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Actuaciones',
+      title: 'Actuaciones válidas e inválidas',
+      instruction: 'Seleccioná las situaciones que podrían generar nulidad o cuestionamientos.',
+      items: [
+        { text: 'Notificar en domicilio inexistente sin verificación alguna', correct: true },
+        { text: 'No permitir a una parte ofrecer prueba', correct: true },
+        { text: 'Fundar la sentencia en normas no vigentes', correct: true },
+        { text: 'Recibir prueba en audiencia con presencia de ambas partes', correct: false },
+        { text: 'Motivar adecuadamente la sentencia con análisis de hechos y derecho', correct: false }
+      ],
+      tutor: 'Vinculá cada situación con el respeto o violación de garantías procesales.',
+      explanation: 'Las actuaciones que vulneran defensa, legalidad o motivación adecuada pueden acarrear nulidades, a diferencia de aquellas que respetan las formas esenciales.'
+    },
+    {
+      type: 'text',
+      badge: 'Hechos y derecho',
+      title: 'Límites del juez frente a los hechos',
+      instruction: 'Planteá un caso donde el juez respete los hechos alegados por las partes pero aplique el derecho que considera correcto.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('hechos alegados') || v.includes('hechos fijados') || v.includes('hechos de la demanda y contestacion')) &&
+          (v.includes('juez aplica el derecho') || v.includes('iura novit curia') || v.includes('conoce el derecho')) &&
+          (v.includes('no puede cambiar los hechos') || v.includes('no modifica los hechos') || v.includes('no altera la plataforma fáctica'))
+        );
+      },
+      tutor: 'Usá la idea de que el juez está limitado por los hechos pero no por el derecho invocado.',
+      explanation: 'El principio iura novit curia permite al juez aplicar el derecho que corresponde a los hechos alegados y probados, sin alterar esa base fáctica fijada por las partes.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Debido proceso',
+      title: 'Respeto al debido proceso',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre respeto al debido proceso.',
+      items: [
+        { text: 'Escuchar a ambas partes antes de decidir respeta la bilateralidad', color: 'green' },
+        { text: 'Dictar sentencia sin permitir ofrecer prueba vulnera la defensa en juicio', color: 'green' },
+        { text: 'Negar arbitrariamente el acceso a los recursos viola el debido proceso', color: 'green' }
+      ],
+      tutor: 'Relacioná cada situación con las garantías de defensa, prueba y revisión.',
+      explanation: 'El debido proceso exige oír a las partes, permitir la prueba y la revisión mediante recursos; su desconocimiento afecta la validez de las decisiones.'
+    }
+  ],
+
+  // ===================== PRÁCTICA =====================
+  practica: [
+    {
+      type: 'checklist',
+      badge: 'Identificar conceptos',
+      title: 'Identificar instituciones procesales',
+      instruction: 'Seleccioná qué conceptos corresponden al Derecho Procesal.',
+      items: [
+        { text: 'Acción y jurisdicción', correct: true },
+        { text: 'Competencia y proceso', correct: true },
+        { text: 'Contrato de compraventa', correct: false },
+        { text: 'Prueba y recursos', correct: true },
+        { text: 'Responsabilidad civil contractual', correct: false }
+      ],
+      tutor: 'Separá instituciones procesales de las de derecho sustantivo.',
+      explanation: 'Acción, jurisdicción, competencia, proceso, prueba y recursos son instituciones propias del Derecho Procesal.'
+    },
+    {
+      type: 'text',
+      badge: 'Demanda',
+      title: 'Redacción básica de demanda',
+      instruction: 'Redactá los elementos mínimos que debe contener una demanda civil.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        let c = 0;
+        if (v.includes('juez') || v.includes('juzgado') || v.includes('tribunal')) c++;
+        if (v.includes('datos del actor') || v.includes('datos del demandado') || v.includes('partes')) c++;
+        if (v.includes('hechos') && v.includes('derecho')) c++;
+        if (v.includes('peticion') || v.includes('petición') || v.includes('petitorio') || v.includes('se solicita')) c++;
+        return c >= 3;
+      },
+      tutor: 'Incluí juez competente, partes, hechos, derecho aplicado y petición concreta.',
+      explanation: 'La demanda debe indicar el juez competente, individualizar a las partes, exponer hechos, fundamentos de derecho y la pretensión concreta.'
+    },
+    {
+      type: 'blanks',
+      badge: 'Etapas',
+      title: 'Etapas del proceso civil',
+      instruction: 'Completá las etapas básicas del proceso.',
+      blanks: ['introducción', 'prueba', 'decisión'],
+      tutor: 'Pensá en el inicio, la actividad probatoria y la sentencia.',
+      explanation: 'En forma esquemática, el proceso civil se desarrolla en una etapa de introducción, una probatoria y una decisoria.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Plazos',
+      title: 'Plazos procesales',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre plazos.',
+      items: [
+        { text: 'Los plazos son perentorios cuando su vencimiento produce caducidad', color: 'green' },
+        { text: 'Los plazos judiciales pueden ser prorrogados por acuerdo de partes y decisión del juez', color: 'green' },
+        { text: 'El juez nunca puede conceder ampliaciones de plazo', color: 'red' }
+      ],
+      tutor: 'Diferenciá tipos de plazos y sus efectos al vencer.',
+      explanation: 'Los plazos procesales pueden ser perentorios o no, y su inobservancia puede causar caducidad de actos o pérdida de recursos, según la ley.'
+    },
+    {
+      type: 'text',
+      badge: 'Escrito simple',
+      title: 'Modelo breve de escrito',
+      instruction: 'Redactá un breve escrito de presentación de prueba testimonial en un proceso.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('ofrezco') || v.includes('ofrecer prueba testimonial') || v.includes('se ofrezca prueba testimonial')) &&
+          (v.includes('datos del testigo') || v.includes('domicilio del testigo') || v.includes('identificar testigos')) &&
+          (v.includes('hechos sobre los que declarara') || v.includes('hechos sobre los que declarará') || v.includes('objeto de la prueba'))
+        );
+      },
+      tutor: 'Incluí ofrecimiento expreso, individualización de testigos y hechos sobre los que declararán.',
+      explanation: 'El escrito de prueba testimonial identifica a los testigos, indica su domicilio y los hechos sobre los que versará su declaración.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Actos',
+      title: 'Clasificar actos procesales',
+      instruction: 'Seleccioná actos que sean típicamente procesales.',
+      items: [
+        { text: 'Presentar una demanda', correct: true },
+        { text: 'Contestar la demanda', correct: true },
+        { text: 'Firmar un contrato privado sin intervención judicial', correct: false },
+        { text: 'Interponer un recurso de apelación', correct: true },
+        { text: 'Prestar declaración testimonial ante el juez', correct: true }
+      ],
+      tutor: 'Identificá actos realizados ante o para el órgano jurisdiccional.',
+      explanation: 'Los actos procesales son aquellos que las partes, sus representantes, terceros o el juez realizan en el marco del proceso judicial.'
+    },
+    {
+      type: 'text',
+      badge: 'Caso práctico',
+      title: 'Descripción de un caso completo',
+      instruction: 'Relatá, en forma esquemática, un caso civil desde la interposición de la demanda hasta la sentencia, indicando las principales actuaciones.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('demanda')) &&
+          (v.includes('traslado') || v.includes('contestacion') || v.includes('contestación')) &&
+          (v.includes('prueba') || v.includes('audiencia')) &&
+          (v.includes('sentencia') || v.includes('fallo'))
+        );
+      },
+      tutor: 'Asegurate de mencionar demanda, contestación, prueba y sentencia.',
+      explanation: 'Un caso civil típico recorre etapas de demanda, contestación, producción de prueba y dictado de sentencia que resuelve la pretensión.'
+    },
+    {
+      type: 'traffic',
+      badge: 'Carga de la prueba',
+      title: 'Aplicación de la carga de la prueba',
+      instruction: 'Marcá en verde las afirmaciones correctas sobre la carga de la prueba.',
+      items: [
+        { text: 'Quien afirma un hecho relevante debe probarlo', color: 'green' },
+        { text: 'El demandado nunca tiene carga de probar', color: 'red' },
+        { text: 'La falta de prueba puede perjudicar a quien tenía la carga de aportarla', color: 'green' }
+      ],
+      tutor: 'Vinculá la carga con las consecuencias de no probar.',
+      explanation: 'La carga de la prueba implica que quien no acredita los hechos a su cargo soporta las consecuencias desfavorables en la sentencia.'
+    },
+    {
+      type: 'text',
+      badge: 'Nulidad práctica',
+      title: 'Supuesto de nulidad y subsanación',
+      instruction: 'Describí un caso de nulidad de notificación y explicá cómo podría subsanarse.',
+      validation: (raw) => {
+        const v = normalizar(raw);
+        return (
+          (v.includes('notificacion nula') || v.includes('notificacion defectuosa') || v.includes('notificación nula') || v.includes('notificación defectuosa')) &&
+          (v.includes('nulidad') || v.includes('anular')) &&
+          (v.includes('subsanar') || v.includes('convalidar') || v.includes('nueva notificacion') || v.includes('nueva notificación') || v.includes('comparecencia espontanea') || v.includes('comparecencia espontánea'))
+        );
+      },
+      tutor: 'Pensá en cómo una nueva notificación o la comparecencia de la parte puede sanar el defecto.',
+      explanation: 'Muchas nulidades de notificación se subsanan mediante nueva notificación regular o por la comparecencia espontánea de la parte afectada.'
+    },
+    {
+      type: 'checklist',
+      badge: 'Integrador',
+      title: 'Repaso general de Derecho Procesal',
+      instruction: 'Seleccioná las afirmaciones correctas sobre el Derecho Procesal estudiado.',
+      items: [
+        { text: 'Regula la actividad de los tribunales y el desarrollo del proceso', correct: true },
+        { text: 'No tiene relación con la protección de los derechos sustantivos', correct: false },
+        { text: 'Comprende instituciones como acción, jurisdicción, competencia, proceso, prueba y recursos', correct: true },
+        { text: 'Es irrelevante para el acceso a la justicia', correct: false },
+        { text: 'Garantiza el debido proceso y la defensa en juicio', correct: true }
+      ],
+      tutor: 'Uní concepto, instituciones y función garantista del Derecho Procesal.',
+      explanation: 'El Derecho Procesal organiza la actividad jurisdiccional, define instituciones clave y garantiza el acceso a la justicia mediante el debido proceso.'
+    }
+  ]
+};
+
+        let currentModule = '';
+        let currentIndex = 0;
+        let attemptCount = 0;
+        let lastAudioModule = null;
+
+        // ===== MAPEO DE MÓDULOS A AUDIOS =====
+        const moduloAudioMap = {
+            'sintesis': 'mensaje1',
+            'analisis': 'mensaje2',
+            'escenarios': 'mensaje3',
+            'practica': 'mensaje4'
+        };
+
+        function startModule(id) {
+            playSound('click');
+            currentModule = id;
+            currentIndex = 0;
+            attemptCount = 0;
+            lastAudioModule = id;
+
+            // Reproducir el audio del módulo correspondiente
+            const audioKey = moduloAudioMap[id];
+            if (audioKey) {
+                playAudio(audioKey);
+            }
+
+            document.getElementById('selectionScreen').style.display = 'none';
+            document.getElementById('activityScreen').classList.add('active');
+
+            setTimeout(loadActivity, 300);
+        }
+
+        function loadActivity() {
+            attemptCount = 0;
+
+            if (currentIndex >= modules[currentModule].length) {
+                // Reproducir "lolograste.mp3" al terminar TODAS las preguntas
+                playAudio('lolograste');
+                playSound('success');
+                alert('¡Excelente! Completaste este bloque.');
+                setTimeout(() => {
+                    location.reload();
+                }, 2000);
+                return;
+            }
+
+            const data = modules[currentModule][currentIndex];
+            const container = document.getElementById('activityContainer');
+
+            const msg = `Pregunta ${currentIndex + 1} de ${modules[currentModule].length}: ${data.tutor}`;
+            document.getElementById('tutorMessage').innerText = msg;
+
+            let html = `<span class="act-badge">${data.badge}</span>
+                        <h2 class="act-title">${data.title}</h2>
+                        <p class="act-instruction">${data.instruction}</p>`;
+
+            if (data.type === 'text') {
+                html += `<textarea id="txtInput" class="student-input" placeholder="Escribe tu respuesta con tus palabras..."></textarea>`;
+            } else if (data.type === 'blanks') {
+                html += `<div style="font-size:1.2rem; line-height:2.5;">`;
+                data.blanks.forEach((b, i) => {
+                    html += `${i + 1}. <input type="text" class="fill-input" data-ans="${b}"> <br>`;
+                });
+                html += `</div>`;
+            } else if (data.type === 'traffic') {
+                data.items.forEach((item, i) => {
+                    html += `<div class="traffic-row" id="row-${i}">
+                                <span>${item.text}</span>
+                                <div style="display:flex; gap:10px;">
+                                    <div class="traffic-btn bg-green" onclick="selTraffic(${i}, 'green')"></div>
+                                    <div class="traffic-btn bg-yellow" onclick="selTraffic(${i}, 'yellow')"></div>
+                                    <div class="traffic-btn bg-red" onclick="selTraffic(${i}, 'red')"></div>
+                                </div>
+                            </div>`;
+                });
+            } else if (data.type === 'checklist') {
+                data.items.forEach((item) => {
+                    html += `<div class="checklist-item" onclick="toggleCheck(this)" data-correct="${item.correct}">
+                                <div class="check-box"></div>
+                                <span>${item.text}</span>
+                            </div>`;
+                });
+            }
+
+            html += `<div id="feedback" class="feedback-area"></div>
+                     <button id="btnCheck" class="btn-action" onclick="validate()">Verificar respuesta</button>
+                     <button class="btn-action btn-back" onclick="location.reload()">Salir al menú</button>`;
+
+            container.innerHTML = html;
+            wireUiSounds();
+        }
+
+        let trafficAns = {};
+
+        function selTraffic(idx, color) {
+            trafficAns[idx] = color;
+            const row = document.getElementById(`row-${idx}`);
+            row.querySelectorAll('.traffic-btn').forEach(b => b.classList.remove('active'));
+            row.querySelector(`.bg-${color}`).classList.add('active');
+            playSound('click');
+        }
+
+        function toggleCheck(el) {
+            el.classList.toggle('selected');
+            el.querySelector('.check-box').innerText = el.classList.contains('selected') ? '✓' : '';
+
+            if (el.classList.contains('selected')) {
+                el.style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.background = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.borderColor = 'var(--ficde-naranja)';
+                el.querySelector('.check-box').style.color = 'white';
+            } else {
+                el.style.borderColor = 'transparent';
+                el.querySelector('.check-box').style.background = 'transparent';
+                el.querySelector('.check-box').style.borderColor = '#ccc';
+            }
+
+            playSound('click');
+        }
+
+        function validate() {
+            const data = modules[currentModule][currentIndex];
+            const feedback = document.getElementById('feedback');
+            let isCorrect = false;
+
+            if (data.type === 'text') {
+                const val = document.getElementById('txtInput').value;
+                isCorrect = data.validation(val);
+            } else if (data.type === 'blanks') {
+                const inputs = document.querySelectorAll('.fill-input');
+                let hits = 0;
+                inputs.forEach(inp => {
+                    const v = normalizar(inp.value);
+                    const ans = normalizar(inp.dataset.ans);
+                    if (v.length > 1 && ans.startsWith(v.slice(0, Math.max(2, Math.min(v.length, ans.length))))) hits++;
+                });
+                isCorrect = (hits === data.blanks.length);
+            } else if (data.type === 'traffic') {
+                let hits = 0;
+                data.items.forEach((item, i) => { if (trafficAns[i] === item.color) hits++; });
+                isCorrect = (hits === data.items.length);
+            } else if (data.type === 'checklist') {
+                let correct = true;
+                document.querySelectorAll('.checklist-item').forEach(item => {
+                    const sel = item.classList.contains('selected');
+                    const should = item.dataset.correct === 'true';
+                    if (sel !== should) correct = false;
+                });
+                isCorrect = correct;
+            }
+
+            feedback.style.display = 'block';
+
+            if (isCorrect) {
+                playAudio('correcto');
+                playSound('success');
+                feedback.className = 'feedback-area feedback-success';
+                feedback.innerHTML = `<strong>¡Muy bien!</strong><br>${data.explanation}`;
+                document.getElementById('btnCheck').innerText = 'Siguiente pregunta →';
+                document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+            } else {
+                attemptCount++;
+
+                if (attemptCount < 2) {
+                    playAudio('error1');
+                    feedback.className = 'feedback-area feedback-retry';
+                    feedback.innerHTML = `<strong>Buen intento.</strong> Revisá tu respuesta. Pista: ${data.tutor}`;
+                } else {
+                    playAudio('error2');
+                    feedback.className = 'feedback-area feedback-fail';
+                    feedback.innerHTML = `<strong>No pasa nada, aprendamos juntos:</strong><br>${data.explanation}`;
+                    document.getElementById('btnCheck').innerText = 'Entendido, continuar →';
+                    document.getElementById('btnCheck').onclick = () => { currentIndex++; loadActivity(); };
+                }
+            }
+        }
+
+        function replayTutorMessage() {
+            // Replay del último audio de módulo reproducido
+            if (lastAudioModule) {
+                const audioKey = moduloAudioMap[lastAudioModule];
+                if (audioKey) {
+                    playAudio(audioKey);
+                }
+            }
+        }
+    </script>
+</body>
+</html>
